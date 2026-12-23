@@ -1,0 +1,12 @@
+{
+  "name": "flappy-fish-multiplayer",
+  "version": "1.0.0",
+  "description": "Flappy Fish Deluxe with zero-dependency real-time WebSocket multiplayer, private rooms, tournaments, and scrypt accounts.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

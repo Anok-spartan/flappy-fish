@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Fish</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app-shell">
+
+        <!-- SINGLE SELF-CONTAINED GAME SCREEN -->
+        <div class="game-wrapper">
+            <canvas id="gameCanvas" width="380" height="620"></canvas>
+
+            <!-- IN-GAME HUD (Score, Best, Game Name, Level & Pause) -->
+            <div id="inGameHud" class="ingame-hud">
+                <div class="hud-left">
+                    <span class="hud-brand">🐠 Flappy Fish</span>
+                    <div class="hud-level-inline">
+                        <strong id="hudLevel">LV 1</strong>
+                        <div class="level-track">
+                            <div id="hudLevelFill" class="level-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-center">
+                    <strong id="hudScore" class="hud-score-num">0</strong>
+                    <span class="hud-best-tag">BEST <span id="hudBest">0</span></span>
+                </div>
+
+                <div class="hud-right">
+                    <button id="btnPause" class="ingame-pause-btn" title="Pause (P)">⏸</button>
+                </div>
+            </div>
+
+            <!-- LIVE 1v1 VS BAR (shown only during Race / Tournament matches) -->
+            <div id="raceVsBar" class="race-vs-bar">
+                <div class="vs-side">
+                    <small id="vsMyName">YOU</small>
+                    <strong id="vsMyScore">0</strong>
+                </div>
+                <div class="vs-mid">
+                    <span id="vsRoundBadge">1v1 RACE</span>
+                    <small id="vsStatusText">LIVE</small>
+                </div>
+                <div class="vs-side right">
+                    <small id="vsOppName">RIVAL</small>
+                    <strong id="vsOppScore">0</strong>
+                </div>
+            </div>
+
+            <!-- 3-2-1-GO COUNTDOWN -->
+            <div id="countdownOverlay" class="countdown-overlay"></div>
+
+            <!-- Floating Toast (Level up / Season change / Rival crashed) -->
+            <div id="canvasToast" class="canvas-toast"></div>
+
+            <!-- Start Screen Module (Start Game / Multiplayer / Options / Account / Exit Game) -->
+            <div id="startOverlay" class="overlay-card start-screen show"></div>
+
+            <!-- Exit Screen (managed by StartModule) -->
+            <div id="exitOverlay" class="overlay-card exit-screen"></div>
+
+            <!-- Pause Overlay (contains Options & Main Menu inside game screen) -->
+            <div id="pauseOverlay" class="overlay-card">
+                <h2>PAUSED</h2>
+                <div class="start-menu-buttons">
+                    <button id="btnResume" class="primary-btn menu-btn">▶ Resume</button>
+                    <button id="btnPauseOptions" class="secondary-btn menu-btn">⚙️ Options</button>
+                    <button id="btnPauseMenu" class="exit-btn menu-btn">🏠 Main Menu</button>
+                </div>
+            </div>
+
+            <!-- Game Over / Match Result Panel -->
+            <div id="gameOverPanel" class="overlay-card game-over-panel">
+                <span id="newRecordBadge" class="record-badge">🎉 NEW HIGH SCORE!</span>
+                <span id="raceResultBadge" class="race-result-badge"></span>
+                <h2 id="gameOverTitle">GAME OVER</h2>
+                <div class="summary-grid">
+                    <div>
+                        <small id="finalScoreLabel">Score</small>
+                        <strong id="finalScore">0</strong>
+                    </div>
+                    <div>
+                        <small id="finalBestLabel">Best</small>
+                        <strong id="finalBest">0</strong>
+                    </div>
+                    <div class="span-2">
+                        <small>Level Reached</small>
+                        <strong id="finalLevel">1 (Breeze)</strong>
+                    </div>
+                </div>
+
+                <div id="saveRowBox" class="save-row">
+                    <input id="playerNameInput" type="text" maxlength="14" placeholder="Your name">
+                    <button id="btnSaveScore" class="secondary-btn">Save</button>
+                </div>
+                <small id="saveStatus" class="save-status"></small>
+
+                <div class="over-actions">
+                    <button id="btnRestart" class="primary-btn">🔄 Play Again</button>
+                    <button id="btnOverBracket" class="multi-btn" style="display:none">🏆 Bracket</button>
+                    <button id="btnOverMenu" class="secondary-btn">🏠 Menu</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modals managed by dedicated modules -->
+    <div id="optionsModal" class="menu-modal"></div>
+    <div id="authModal" class="menu-modal"></div>
+    <div id="multiModal" class="menu-modal"></div>
+
+    <!-- Classic module scripts (work via file:// or http://localhost:3000) -->
+    <script src="js/themes.js"></script>
+    <script src="js/currents.js"></script>
+    <script src="js/characters.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/leaderboard.js"></script>
+    <script src="js/graphics.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/multiplayer.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/start.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>
